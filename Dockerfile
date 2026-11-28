@@ -1,7 +1,7 @@
 # Dockerfile for Flogr
 # This creates a production-ready PHP Apache container
 
-FROM php:7.4-apache
+FROM php:8.4-apache
 
 # Install required PHP extensions
 RUN apt-get update && apt-get install -y \
