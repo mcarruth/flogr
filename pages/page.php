@@ -11,7 +11,9 @@ require_once(dirname(__DIR__) . '/admin/env_loader.php');
 require_once(dirname(__DIR__) . '/admin/security.php');
 
 // Load Flickr API key from environment variable for security
-define('FLOGR_FLICKR_API_KEY', env('FLICKR_API_KEY', ''));
+// Trimmed because values pasted into a hosting dashboard often carry a stray
+// space or newline, which Flickr rejects as an invalid key.
+define('FLOGR_FLICKR_API_KEY', trim((string) env('FLICKR_API_KEY', '')));
 define('FLOGR_SIZE',            'thumbnail');
 define('FLOGR_PER_PAGE',        5);
 define('FLOGR_PHOTO_EXTRAS',    'description, license, date_upload, date_taken, owner_name, icon_server, original_format, last_update, geo, tags, machine_tags, o_dims, views, media, path_alias, url_sq, url_t, url_s, url_m, url_z, url_l, url_o');
