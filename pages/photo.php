@@ -22,6 +22,14 @@ class Flogr_Photo extends Flogr_Page {
             "page" => $page ? $page : $this->paramPage);
 
         $this->photoList = $this->phpFlickr->photos_search($photoSearchParams);
+        if (!$this->photoList) {
+            // Flickr refused the request (bad key, bad user id, outage). Log
+            // the real reason and carry on with an empty list rather than
+            // fataling further down on a photo that does not exist.
+            error_log(sprintf('flogr: Flickr photos.search failed: #%s %s',
+                $this->phpFlickr->getErrorCode(), $this->phpFlickr->getErrorMsg()));
+            $this->photoList = array('photo' => array());
+        }
         return $this->photoList;
     }
 
@@ -663,7 +671,7 @@ class Flogr_Photo extends Flogr_Page {
                 break;
         }
 
-        if ($scaleSize) {
+        if ($scaleSize && $width) {
             $height *= $scaleSize / $width;
             $width = $scaleSize;
         }
